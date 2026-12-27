@@ -117,7 +117,7 @@ describe("computeTestCoverage", () => {
   });
 
   it("falls back to disk when test file exists but is not in graph", () => {
-    // Real fixture file tests/graph/builder.test.ts lives in gitGraph repo —
+    // Real fixture file tests/graph/builder.test.ts lives in repo:
     // but we use FIXTURE_ROOT which doesn't have it. Use the real repo root.
     const realRoot = path.resolve(__dirname, "../..");
     const graph: Graph = {

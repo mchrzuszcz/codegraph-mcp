@@ -6,7 +6,7 @@ import { buildReverseAdjacency } from "../diff/analyzer.js";
  * Mutates graph nodes in place with fanIn (how many files import this) and
  * fanOut (how many files this imports). External nodes are skipped.
  *
- * Deliberately does NOT compute isHub / hubScore — flagging stable utility
+ * Deliberately does NOT compute isHub / hubScore: flagging stable utility
  * modules as hubs fires false alarms on every PR. Surface the data as a
  * neutral stat; let blast radius size drive the actual warning.
  */

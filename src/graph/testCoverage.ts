@@ -122,7 +122,7 @@ function resolveTestFiles(
       matches.push(rel);
       continue;
     }
-    // Fallback disk check — test file exists but wasn't parsed (e.g. excluded
+    // Fallback disk check: test file exists but wasn't parsed (e.g. excluded
     // via --exclude). Still counts as "tested" for signal purposes.
     const abs = path.join(repoRoot, rel);
     try {

@@ -276,6 +276,13 @@ export function createGitGraphMcpServer(
             .max(1000)
             .optional()
             .describe("Minimum shared commits required for a pair (default 3)."),
+          minRevisions: z
+            .number()
+            .int()
+            .min(1)
+            .max(1000)
+            .optional()
+            .describe("Minimum commits a file must appear in (default 5)."),
           maxResults: z
             .number()
             .int()
@@ -308,6 +315,9 @@ export function createGitGraphMcpServer(
               : {}),
             ...(args.minCoCommits !== undefined
               ? { minCoCommits: args.minCoCommits }
+              : {}),
+            ...(args.minRevisions !== undefined
+              ? { minRevisions: args.minRevisions }
               : {}),
             maxEdges: Math.max(limit, 200),
           },
