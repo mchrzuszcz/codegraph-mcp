@@ -5,7 +5,7 @@ import { getSupportedExtensions } from '../parser/registry.js';
 
 /**
  * Parse .gitignore file and return an array of glob ignore patterns.
- * Per D-10: Respect .gitignore patterns for additional exclusions.
+ * Respects .gitignore patterns for additional exclusions.
  */
 function readGitignorePatterns(repoRoot: string): string[] {
   const gitignorePath = path.join(repoRoot, '.gitignore');

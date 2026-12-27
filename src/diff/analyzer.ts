@@ -6,11 +6,11 @@ export type ConfidenceFilter = "extracted" | "all";
  * Build reverse adjacency list from graph edges.
  *
  * For each edge where source imports target, maps target -> [source, ...].
- * This answers: "who imports this file?" (D-13)
+ * This answers: "who imports this file?"
  *
  * When confidenceFilter='extracted', edges with confidence 'inferred' or
- * 'ambiguous' are excluded. Edges with undefined confidence are treated as
- * 'extracted' for back-compat.
+ * 'ambiguous' are excluded. Edges with undefined confidence default to
+ * 'extracted'.
  */
 export function buildReverseAdjacency(
   edges: GraphEdge[],
@@ -39,7 +39,7 @@ export function buildReverseAdjacency(
  *
  * Seeds the BFS queue with all changed nodes at distance 0.
  * Expands via reverse adjacency (who imports the changed file).
- * Skips external nodes (D-12) and already-visited nodes.
+ * Skips external nodes and already-visited nodes.
  *
  * Returns Map of nodeId -> BFS distance (0 = directly changed, 1+ = impacted).
  */
@@ -80,7 +80,7 @@ export function computeBlastRadius(
 }
 
 /**
- * Detect cycles using DFS with three-color algorithm (D-14).
+ * Detect cycles using iterative DFS with three-color algorithm.
  *
  * WHITE (0) = unvisited, GRAY (1) = in current DFS path, BLACK (2) = fully processed.
  * Only GRAY->GRAY transitions are back edges (true cycles).

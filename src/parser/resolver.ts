@@ -105,9 +105,9 @@ function isBarrelFile(filePath: string): boolean {
  * Resolve an import specifier to a file path or mark as external.
  *
  * Handles:
- * - Relative imports (./foo, ../bar) with extension probing (D-01)
- * - tsconfig path aliases (@/components -> src/components) (D-02)
- * - External/node_modules imports (lodash, @types/node) (D-03)
+ * - Relative imports (./foo, ../bar) with extension probing
+ * - tsconfig path aliases (@/components -> src/components)
+ * - External/node_modules imports (lodash, @types/node)
  */
 export function resolveImport(
   importPath: string,

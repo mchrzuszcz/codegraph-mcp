@@ -36,7 +36,7 @@ describe("discoverFiles", () => {
     }
   });
 
-  it("respects .gitignore patterns (D-10) - excludes generated/ directory", async () => {
+  it("respects .gitignore patterns and excludes generated/ directory", async () => {
     const generatedDir = path.join(FIXTURES, "generated");
     const generatedFile = path.join(generatedDir, "output.ts");
     fs.mkdirSync(generatedDir, { recursive: true });
@@ -50,7 +50,7 @@ describe("discoverFiles", () => {
     }
   });
 
-  it("respects .gitignore patterns (D-10) - excludes *.generated.ts files", async () => {
+  it("respects .gitignore patterns and excludes *.generated.ts files", async () => {
     const genFile = path.join(FIXTURES, "src", "api.generated.ts");
     fs.writeFileSync(genFile, "export const api = true;");
     try {

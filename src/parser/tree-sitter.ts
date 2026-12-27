@@ -1,10 +1,10 @@
 import Parser from 'tree-sitter';
 import { getPluginForFile } from './registry.js';
 
-// Cache Parser instances per language name to avoid setLanguage overhead (Pitfall 6)
+// Cache Parser instances per language to avoid repeated setLanguage overhead.
 const parsers = new Map<string, Parser>();
 
-function getParser(lang: Parser.Language): Parser {
+export function getParser(lang: Parser.Language): Parser {
   // Use the language address as cache key
   const key = String(lang);
   let parser = parsers.get(key);
@@ -17,7 +17,7 @@ function getParser(lang: Parser.Language): Parser {
 }
 
 export function parseFile(code: string, lang: 'typescript' | 'tsx' | 'javascript'): Parser.Tree {
-  // Map old lang strings to extensions for plugin lookup
+  // Map language keys to file extensions for plugin lookup.
   const extForLang: Record<string, string> = {
     typescript: '.ts',
     tsx: '.tsx',

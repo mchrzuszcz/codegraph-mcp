@@ -79,7 +79,7 @@ describe("buildReverseAdjacency", () => {
     expect(reverse.get("u.ts")).toEqual(["a.ts"]);
   });
 
-  it("treats undefined confidence as extracted (back-compat)", () => {
+  it("treats undefined confidence as extracted", () => {
     const edges: GraphEdge[] = [
       { source: "a.ts", target: "u.ts", type: "import" },
     ];

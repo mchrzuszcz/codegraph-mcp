@@ -22,7 +22,7 @@ function combineConfidence(
  * Build a dependency graph from parsed file results.
  *
  * Creates file nodes from parse results and external nodes for node_modules imports.
- * Edges represent import relationships (D-05, D-06, D-07).
+ * Edges represent import relationships.
  */
 export function buildGraph(
   parseResults: FileParseResult[],
