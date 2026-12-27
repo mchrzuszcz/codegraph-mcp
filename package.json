@@ -1,8 +1,8 @@
 {
-  "name": "gitgraph-mcp",
+  "name": "codegraph-mcp",
   "version": "0.1.0",
   "type": "module",
-  "description": "Deterministic TypeScript/JavaScript dependency graph, blast radius, and git impact analysis exposed via CLI and read-only MCP server.",
+  "description": "Read-only MCP server giving AI coding agents deterministic TS/JS dependency graphs, blast radius, and git coupling.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "gitgraph-mcp": "./dist/cli/index.js"
+    "codegraph-mcp": "./dist/cli/index.js"
   },
   "scripts": {
     "build": "tsc && node -e \"import('node:fs').then(fs=>{const f='dist/cli/index.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!'))fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c);fs.chmodSync(f,0o755);})\"",

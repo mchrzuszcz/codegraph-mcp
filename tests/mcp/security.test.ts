@@ -30,7 +30,7 @@ afterEach(() => {
 
 describe("resolveAllowedRepoPath", () => {
   it("resolves a valid directory inside allowedRoot", () => {
-    const root = makeTempDir("gitgraph-root-");
+    const root = makeTempDir("codegraph-root-");
     const repo = path.join(root, "repo-a");
     fs.mkdirSync(repo);
 
@@ -39,8 +39,8 @@ describe("resolveAllowedRepoPath", () => {
   });
 
   it("rejects paths outside allowedRoot including traversal", () => {
-    const root = makeTempDir("gitgraph-root-");
-    const outside = makeTempDir("gitgraph-outside-");
+    const root = makeTempDir("codegraph-root-");
+    const outside = makeTempDir("codegraph-outside-");
 
     expect(() => resolveAllowedRepoPath(outside, root)).toThrow(ToolInputError);
     expect(() =>
@@ -49,8 +49,8 @@ describe("resolveAllowedRepoPath", () => {
   });
 
   it("blocks symlink escapes pointing outside allowedRoot", () => {
-    const root = makeTempDir("gitgraph-root-");
-    const outside = makeTempDir("gitgraph-outside-");
+    const root = makeTempDir("codegraph-root-");
+    const outside = makeTempDir("codegraph-outside-");
     const linkPath = path.join(root, "escape-link");
     fs.symlinkSync(outside, linkPath);
 
@@ -60,7 +60,7 @@ describe("resolveAllowedRepoPath", () => {
   });
 
   it("rejects missing paths, files, and empty input", () => {
-    const root = makeTempDir("gitgraph-root-");
+    const root = makeTempDir("codegraph-root-");
     const filePath = path.join(root, "file.txt");
     fs.writeFileSync(filePath, "hello");
 

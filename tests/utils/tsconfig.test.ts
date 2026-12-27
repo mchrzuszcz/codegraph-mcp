@@ -18,12 +18,12 @@ describe('readTsconfigPaths', () => {
   });
 
   it('returns empty Map when no tsconfig.json exists', () => {
-    const aliases = readTsconfigPaths('/tmp/nonexistent-dir-gitgraph-test');
+    const aliases = readTsconfigPaths('/tmp/nonexistent-dir-codegraph-test');
     expect(aliases.size).toBe(0);
   });
 
   it('handles tsconfig with // comments', () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gitgraph-test-'));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codegraph-test-'));
     const tsconfigContent = `{
   // This is a comment
   "compilerOptions": {

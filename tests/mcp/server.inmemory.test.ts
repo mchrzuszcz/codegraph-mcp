@@ -5,13 +5,13 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createGitGraphMcpServer } from "../../src/mcp/server.js";
+import { createCodeGraphMcpServer } from "../../src/mcp/server.js";
 
 const cleanups: Array<() => Promise<void>> = [];
 
 function createFixtureRepo(): { allowedRoot: string; repoDir: string; outsideDir: string } {
-  const allowedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "gitgraph-inmem-root-"));
-  const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "gitgraph-inmem-out-"));
+  const allowedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "codegraph-inmem-root-"));
+  const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "codegraph-inmem-out-"));
   const repoDir = path.join(allowedRoot, "repo");
   fs.mkdirSync(path.join(repoDir, "src"), { recursive: true });
   fs.mkdirSync(path.join(repoDir, "tests"), { recursive: true });
@@ -92,10 +92,10 @@ afterEach(async () => {
   }
 });
 
-describe("gitgraph-mcp in-memory MCP server", () => {
+describe("codegraph-mcp in-memory MCP server", () => {
   it("covers all 6 tools including no-changes, filePath coupling, includeUnchanged, and errors", async () => {
     const { allowedRoot, repoDir, outsideDir } = createFixtureRepo();
-    const server = createGitGraphMcpServer({ allowedRoot });
+    const server = createCodeGraphMcpServer({ allowedRoot });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const client = new Client({ name: "inmem-client", version: "0.1.0" }, { capabilities: {} });
 

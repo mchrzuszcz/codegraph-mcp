@@ -9,7 +9,7 @@ import {
 import { startStdioServer } from "../mcp/server.js";
 
 program
-  .name("gitgraph-mcp")
+  .name("codegraph-mcp")
   .version("0.1.0")
   .description(
     "Deterministic TypeScript/JavaScript dependency graph, blast radius, and git impact analysis (CLI + read-only MCP server).",
@@ -20,11 +20,11 @@ program
   .description("Start the read-only MCP server over stdio transport.")
   .option(
     "--root <dir>",
-    "Restrict all MCP tool repository paths to this root directory (falls back to GITGRAPH_ALLOWED_ROOT).",
+    "Restrict all MCP tool repository paths to this root directory (falls back to CODEGRAPH_ALLOWED_ROOT).",
   )
   .action(async (options: { root?: string }) => {
     try {
-      const allowedRoot = options.root ?? process.env.GITGRAPH_ALLOWED_ROOT;
+      const allowedRoot = options.root ?? process.env.CODEGRAPH_ALLOWED_ROOT;
       await startStdioServer({ allowedRoot });
     } catch (err) {
       console.error("Error:", formatSafeError(err));

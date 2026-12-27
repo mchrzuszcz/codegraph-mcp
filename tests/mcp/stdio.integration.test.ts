@@ -13,8 +13,8 @@ const CLI_ENTRY = path.join(PROJECT_ROOT, "src", "cli", "index.ts");
 const tempDirs: string[] = [];
 
 function createFixtureGitRepo(): { allowedRoot: string; repoDir: string; outsideDir: string } {
-  const allowedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "gitgraph-mcp-root-"));
-  const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "gitgraph-mcp-out-"));
+  const allowedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "codegraph-mcp-root-"));
+  const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "codegraph-mcp-out-"));
   tempDirs.push(allowedRoot, outsideDir);
 
   const repoDir = path.join(allowedRoot, "sample-repo");
@@ -99,7 +99,7 @@ afterEach(() => {
   }
 });
 
-describe("gitgraph-mcp stdio integration", () => {
+describe("codegraph-mcp stdio integration", () => {
   it("serves 6 read-only tools over real stdio and handles negative security cases", async () => {
     const { allowedRoot, repoDir, outsideDir } = createFixtureGitRepo();
 
@@ -110,7 +110,7 @@ describe("gitgraph-mcp stdio integration", () => {
     });
 
     const client = new Client(
-      { name: "gitgraph-mcp-test-client", version: "0.1.0" },
+      { name: "codegraph-mcp-test-client", version: "0.1.0" },
       { capabilities: {} },
     );
 

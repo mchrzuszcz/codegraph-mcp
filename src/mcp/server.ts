@@ -11,7 +11,7 @@ import {
 } from "./handlers.js";
 import { formatSafeError } from "./security.js";
 
-export interface GitGraphMcpOptions {
+export interface CodeGraphMcpOptions {
   allowedRoot?: string;
 }
 
@@ -64,11 +64,11 @@ async function runTool(fn: () => Promise<unknown>) {
  * Create a read-only MCP server exposing deterministic AST, dependency graph,
  * blast radius, cycle detection, co-change coupling, and diff narrative tools.
  */
-export function createGitGraphMcpServer(
-  options: GitGraphMcpOptions = {},
+export function createCodeGraphMcpServer(
+  options: CodeGraphMcpOptions = {},
 ): McpServer {
   const server = new McpServer(
-    { name: "gitgraph-mcp", version: "0.1.0" },
+    { name: "codegraph-mcp", version: "0.1.0" },
     { instructions: SERVER_INSTRUCTIONS },
   );
   const ctx = { allowedRoot: options.allowedRoot };
@@ -270,12 +270,12 @@ export function createGitGraphMcpServer(
 }
 
 /**
- * Start the gitgraph-mcp server over stdio transport.
+ * Start the codegraph-mcp server over stdio transport.
  */
 export async function startStdioServer(
-  options: GitGraphMcpOptions = {},
+  options: CodeGraphMcpOptions = {},
 ): Promise<void> {
-  const server = createGitGraphMcpServer(options);
+  const server = createCodeGraphMcpServer(options);
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }

@@ -15,7 +15,7 @@ const SAMPLE_PROJECT = path.resolve(
 const tempDirs: string[] = [];
 
 function createTempRepo(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gitgraph-mcp-analyze-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codegraph-mcp-analyze-"));
   tempDirs.push(dir);
   fs.mkdirSync(path.join(dir, "src"), { recursive: true });
   fs.mkdirSync(path.join(dir, "tests"), { recursive: true });

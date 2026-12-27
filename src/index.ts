@@ -8,9 +8,9 @@ export {
 } from "./core/analyze.js";
 
 export {
-  createGitGraphMcpServer,
+  createCodeGraphMcpServer,
   startStdioServer,
-  type GitGraphMcpOptions,
+  type CodeGraphMcpOptions,
 } from "./mcp/server.js";
 
 export {
