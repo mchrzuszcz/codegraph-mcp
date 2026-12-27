@@ -1,0 +1,66 @@
+{
+  "name": "gitgraph-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Deterministic TypeScript/JavaScript dependency graph, blast radius, and git impact analysis exposed via CLI and read-only MCP server.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "gitgraph-mcp": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"import('node:fs').then(fs=>{const f='dist/cli/index.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!'))fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c);fs.chmodSync(f,0o755);})\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "mcp": "tsx src/cli/index.ts mcp"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tree-sitter",
+    "static-analysis",
+    "dependency-graph",
+    "blast-radius",
+    "code-review",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "commander": "^14.0.3",
+    "glob": "^13.0.6",
+    "parse-diff": "^0.11.1",
+    "simple-git": "^3.33.0",
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-typescript": "0.23.2",
+    "zod": "^3.25.76"
+  },
+  "overrides": {
+    "tree-sitter-typescript": {
+      "tree-sitter": "$tree-sitter"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.24.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.0",
+    "vitest": "^3.2.4"
+  }
+}
