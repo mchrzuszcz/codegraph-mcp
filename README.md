@@ -2,6 +2,8 @@
 
 Read-only MCP server giving AI coding agents deterministic TypeScript and JavaScript dependency graphs, blast radius, and git coupling.
 
+![codegraph-mcp deterministic dependency graph and blast radius workflow](docs/workflow.svg)
+
 ## What Problem This Solves
 
 AI coding agents often edit a function without knowing which other files depend on it, whether two modules already form a circular import, which files usually change together in git history, or which affected files have no tests. Letting the model guess by grepping around wastes tokens and misses indirect dependencies.
@@ -58,23 +60,6 @@ All 6 tools are read-only and annotated with `readOnlyHint: true`, `destructiveH
 | `find_untested_impacted_files` | Files without a matched test file inside the blast radius (or entire repo with `includeUnchanged: true`). | `repoPath`, `diffRange?`, `exclude?`, `includeUnchanged?`, `maxResults?` |
 | `get_diff_narrative` | Commit metadata, file-to-commit mapping, and AST-extracted comments (`WHY:`, `NOTE:`, `TODO:`, JSDoc) for changed files. | `repoPath`, `diffRange?`, `exclude?`, `maxCommits?` |
 | `get_file_context` | Single-file summary: functions, classes, imports, dependents, test coverage, rationale comments, and co-change links. | `repoPath`, `filePath`, `exclude?`, `includeCoChange?` |
-
-## Architecture
-
-```mermaid
-flowchart LR
-  Agent["AI Coding Agent (MCP Client)"] -->|"JSON-RPC stdio"| Server["MCP Server (src/mcp/server.ts)"]
-  Server --> Handlers["Tool Handlers (src/mcp/handlers.ts)"]
-  CLI["CLI (codegraph-mcp analyze)"] --> Security["Validation & Path Sandbox (src/mcp/security.ts)"]
-  Handlers --> Security
-  Security --> Core["Headless Analyzer (src/core/analyze.ts)"]
-  Core --> Parser["Tree-sitter AST Plugins (TS/JS)"]
-  Core --> Graph["Graph, Cycles, Coverage, Co-change"]
-  Core --> Git["Git Diff & History (simple-git)"]
-  Graph --> Out["Bounded JSON Output"]
-  Git --> Out
-  Parser --> Out
-```
 
 ## Security & Engineering Decisions
 
