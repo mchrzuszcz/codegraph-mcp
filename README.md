@@ -1,6 +1,7 @@
 # codegraph-mcp
 
 [![CI](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/codegraph-mcp)](https://www.npmjs.com/package/codegraph-mcp)
 
 Read-only MCP server giving AI coding agents deterministic TypeScript and JavaScript dependency graphs, blast radius, and git coupling.
 
@@ -19,7 +20,17 @@ AI coding agents often edit a function without knowing which other files depend 
 - **Closing test gaps on a branch:** `find_untested_impacted_files` returns impacted files that have no matched test file, ordered by blast distance and fan-in.
 - **CI JSON export:** Run `codegraph-mcp analyze` from a pipeline script to inspect graph structure, cycles, coverage, and blast ratio without spinning up a server.
 
+## Why Not Just Use X?
+
+| Option | Tradeoff vs `codegraph-mcp` |
+| --- | --- |
+| Ripgrep / grep + LLM guessing | Misses transitive reverse dependencies, barrel re-exports, circular imports, and historical git co-change pairs that do not import each other, while burning context tokens on raw search output. |
+| IDE / TypeScript Language Server alone | Great for interactive editor jumps, but does not expose structured git co-change coupling, branch diff blast-radius ratios, untested impacted files, or rationale comment extraction as bounded read-only MCP tools. |
+| Embedding / LLM-based code indexers | Require API keys, background vector indexing, and return probabilistic results. `codegraph-mcp` is 100% local, deterministic (WASM Tree-sitter + git history), zero-LLM, and runs out of the box via `npx`. |
+
 ## Example Output
+
+![codegraph-mcp CLI blast radius and graph analysis demo](docs/demo.gif)
 
 Calling `analyze_blast_radius` with `{ "repoPath": ".", "diffRange": "HEAD~1..HEAD" }`:
 
@@ -75,12 +86,7 @@ All 6 tools are read-only and annotated with `readOnlyHint: true`, `destructiveH
 
 ## Quick Start
 
-Requires Node.js `>= 20` and a C/C++ toolchain for native `tree-sitter` bindings (`node-gyp`).
-
-```bash
-npm install
-npm run build
-```
+Requires Node.js `>= 20`. Uses `web-tree-sitter` with bundled WASM grammars, so no native `node-gyp` build toolchain is required. Run directly via `npx` with no local clone needed.
 
 ## MCP Client Configuration
 
@@ -90,9 +96,10 @@ npm run build
 {
   "mcpServers": {
     "codegraph-mcp": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/absolute/path/to/codegraph-mcp/dist/cli/index.js",
+        "-y",
+        "codegraph-mcp",
         "mcp",
         "--root",
         "/absolute/path/to/your/repos"
@@ -106,21 +113,28 @@ npm run build
 
 ```toml
 [mcp_servers.codegraph]
-command = "node"
-args = ["/absolute/path/to/codegraph-mcp/dist/cli/index.js", "mcp", "--root", "/absolute/path/to/your/repos"]
+command = "npx"
+args = ["-y", "codegraph-mcp", "mcp", "--root", "/absolute/path/to/your/repos"]
 ```
 
 ## CLI Usage
 
 ```bash
 # Analyze a repository and print formatted JSON
-node dist/cli/index.js analyze /path/to/repo --pretty
+npx -y codegraph-mcp analyze /path/to/repo --pretty
 
 # Analyze a specific diff range without co-change mining
-node dist/cli/index.js analyze /path/to/repo --diff main..HEAD --no-cochange
+npx -y codegraph-mcp analyze /path/to/repo --diff main..HEAD --no-cochange
 
 # Start the stdio MCP server
-node dist/cli/index.js mcp --root /path/to/your/repos
+npx -y codegraph-mcp mcp --root /path/to/your/repos
+```
+
+### From Source
+
+```bash
+npm install
+npm run build
 ```
 
 ## Development & Tests
@@ -138,7 +152,11 @@ Tests cover AST extraction, rationale comments, module resolution, graph constru
 
 - Supports TypeScript and JavaScript (`.ts`, `.tsx`, `.js`, `.jsx`) via extensible `LanguagePlugin` registration.
 - Test coverage mapping uses structural filename matching rather than runtime instrumentation.
-- Native `tree-sitter` bindings require `node-gyp` compilation during install.
+
+## Related Projects
+
+- [safe-postgres-mcp](https://github.com/mchrzuszcz/safe-postgres-mcp): Read-only PostgreSQL/Supabase MCP server with AST SQL guard, `FORCE RLS`, row caps, atomic quota RPC, and secret redaction.
+- [agent-guardrails-harness](https://github.com/mchrzuszcz/agent-guardrails-harness): Deterministic tool-execution firewall, kill switch, and baseline regression eval harness for AI agents (Python 3.12+).
 
 ## License
 
