@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="codegraph-mcp deterministic dependency graph and blast radius workflow">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570" role="img" aria-label="codegraph-mcp unified static dependency graph, blast radius, DFS cycles, and git co-change">
   <defs>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#1e293b" opacity="0.65"/>
+      <circle cx="2" cy="2" r="0.9" fill="#1e293b" opacity="0.6"/>
     </pattern>
 
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -17,16 +17,13 @@
     <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#f59e0b" flood-opacity="0.5"/>
     </filter>
-    <filter id="glowViolet" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="#a78bfa" flood-opacity="0.55"/>
-    </filter>
     <filter id="glowRose" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#f43f5e" flood-opacity="0.55"/>
     </filter>
+    <filter id="glowViolet" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="#a78bfa" flood-opacity="0.55"/>
+    </filter>
 
-    <marker id="arrowBase" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M1,1 L7,4 L1,7 Z" fill="#2a3b4f"/>
-    </marker>
     <marker id="arrowSky" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1,1 L7,4 L1,7 Z" fill="#38bdf8"/>
     </marker>
@@ -49,372 +46,296 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    .p1-vis {
-      animation: p1Vis 10s linear infinite;
-    }
-    .p2-vis {
-      animation: p2Vis 10s linear infinite;
-    }
-    @keyframes p1Vis {
+    /* 9s continuous loop: all graph signals stay visible; active trace highlights rotate */
+    .t1 { animation: tr1 9s linear infinite; }
+    .t2 { animation: tr2 9s linear infinite; }
+    .t3 { animation: tr3 9s linear infinite; }
+    @keyframes tr1 {
       0%, 2% { opacity: 0; }
-      4%, 44% { opacity: 1; }
-      47%, 100% { opacity: 0; }
+      5%, 30% { opacity: 1; }
+      33%, 100% { opacity: 0; }
     }
-    @keyframes p2Vis {
-      0%, 49% { opacity: 0; }
-      52%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0; }
+    @keyframes tr2 {
+      0%, 33% { opacity: 0; }
+      36%, 63% { opacity: 1; }
+      66%, 100% { opacity: 0; }
+    }
+    @keyframes tr3 {
+      0%, 66% { opacity: 0; }
+      69%, 96% { opacity: 1; }
+      99%, 100% { opacity: 0; }
     }
 
-    .dot-pulse {
-      animation: dotPulse 1.2s ease-in-out infinite;
-    }
+    .dot-pulse { animation: dotPulse 1.2s ease-in-out infinite; }
     @keyframes dotPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.4; }
     }
 
-    .p1-outcome {
-      animation: p1Out 10s linear infinite;
-    }
-    @keyframes p1Out {
-      0%, 14% { opacity: 0; }
-      17%, 44% { opacity: 1; }
-      47%, 100% { opacity: 0; }
-    }
-
-    .p2-outcome {
-      animation: p2Out 10s linear infinite;
-    }
-    @keyframes p2Out {
-      0%, 64% { opacity: 0; }
-      67%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0; }
-    }
-
-    /* Node highlights */
-    .p1-core {
-      animation: p1Core 10s linear infinite;
-    }
-    @keyframes p1Core {
-      0%, 6% { opacity: 0; }
-      9%, 44% { opacity: 1; }
-      47%, 100% { opacity: 0; }
-    }
-
-    .p1-d1 {
-      animation: p1D1 10s linear infinite;
-    }
-    @keyframes p1D1 {
-      0%, 13% { opacity: 0; }
-      16%, 44% { opacity: 1; }
-      47%, 100% { opacity: 0; }
-    }
-
-    .p1-d2 {
-      animation: p1D2 10s linear infinite;
-    }
-    @keyframes p1D2 {
-      0%, 19% { opacity: 0; }
-      22%, 44% { opacity: 1; }
-      47%, 100% { opacity: 0; }
-    }
-
-    .dim-p1-comp {
-      animation: dimP1Comp 10s linear infinite;
-    }
-    @keyframes dimP1Comp {
-      0%, 46% { opacity: 0.42; }
-      52%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0.42; }
-    }
-
-    .dim-p2-top {
-      animation: dimP2Top 10s linear infinite;
-    }
-    @keyframes dimP2Top {
-      0%, 46% { opacity: 1; }
-      52%, 95% { opacity: 0.36; }
-      98%, 100% { opacity: 1; }
-    }
-
-    .p2-cycle {
-      animation: p2Cycle 10s linear infinite;
-    }
-    @keyframes p2Cycle {
-      0%, 54% { opacity: 0; }
-      58%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0; }
-    }
-
-    .p2-comp {
-      animation: p2Comp 10s linear infinite;
-    }
-    @keyframes p2Comp {
-      0%, 62% { opacity: 0; }
-      66%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0; }
-    }
-
-    /* Animated graph edges */
-    .e-p1-cs {
+    /* Trace 1: Blast radius edges (amber) */
+    .e-cs-a {
       stroke-dasharray: 120;
-      animation: ep1cs 10s linear infinite;
+      animation: ecsa 9s linear infinite;
     }
-    @keyframes ep1cs {
-      0%, 9% { stroke-dashoffset: 120; opacity: 0; }
-      10% { opacity: 1; }
-      15%, 44% { stroke-dashoffset: 0; opacity: 1; }
-      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    @keyframes ecsa {
+      0%, 2% { stroke-dashoffset: 120; opacity: 0; }
+      3% { opacity: 1; }
+      10%, 30% { stroke-dashoffset: 0; opacity: 1; }
+      33%, 100% { stroke-dashoffset: 0; opacity: 0; }
     }
-
-    .e-p1-sa {
+    .e-sa-a {
       stroke-dasharray: 70;
-      animation: ep1sa 10s linear infinite;
+      animation: esaa 9s linear infinite;
     }
-    @keyframes ep1sa {
-      0%, 16% { stroke-dashoffset: 70; opacity: 0; }
-      17% { opacity: 1; }
-      21%, 44% { stroke-dashoffset: 0; opacity: 1; }
-      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    @keyframes esaa {
+      0%, 9% { stroke-dashoffset: 70; opacity: 0; }
+      10% { opacity: 1; }
+      17%, 30% { stroke-dashoffset: 0; opacity: 1; }
+      33%, 100% { stroke-dashoffset: 0; opacity: 0; }
     }
-
-    .e-p1-cc {
+    .e-cc-a {
       stroke-dasharray: 110;
-      animation: ep1cc 10s linear infinite;
+      animation: ecca 9s linear infinite;
     }
-    @keyframes ep1cc {
-      0%, 10% { stroke-dashoffset: 110; opacity: 0; }
-      11% { opacity: 1; }
-      16%, 44% { stroke-dashoffset: 0; opacity: 1; }
-      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    @keyframes ecca {
+      0%, 4% { stroke-dashoffset: 110; opacity: 0; }
+      5% { opacity: 1; }
+      12%, 30% { stroke-dashoffset: 0; opacity: 1; }
+      33%, 100% { stroke-dashoffset: 0; opacity: 0; }
     }
 
-    .e-p2-cc {
+    /* Trace 2: DFS cycle back-edge (rose) */
+    .e-cc-r {
       stroke-dasharray: 110;
-      animation: ep2cc 10s linear infinite;
+      animation: eccr 9s linear infinite;
     }
-    @keyframes ep2cc {
-      0%, 53% { stroke-dashoffset: 110; opacity: 0; }
-      54% { opacity: 1; }
-      58%, 95% { stroke-dashoffset: 0; opacity: 1; }
-      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    @keyframes eccr {
+      0%, 34% { stroke-dashoffset: 110; opacity: 0; }
+      35% { opacity: 1; }
+      43%, 63% { stroke-dashoffset: 0; opacity: 1; }
+      66%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .e-back-r {
+      stroke-dasharray: 190;
+      animation: ebackr 9s linear infinite;
+    }
+    @keyframes ebackr {
+      0%, 41% { stroke-dashoffset: 190; opacity: 0; }
+      42% { opacity: 1; }
+      52%, 63% { stroke-dashoffset: 0; opacity: 1; }
+      66%, 100% { stroke-dashoffset: 0; opacity: 0; }
     }
 
-    .e-p2-back {
-      stroke-dasharray: 180;
-      animation: ep2back 10s linear infinite;
-    }
-    @keyframes ep2back {
-      0%, 56% { stroke-dashoffset: 180; opacity: 0; }
-      57% { opacity: 1; }
-      62%, 95% { stroke-dashoffset: 0; opacity: 1; }
-      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
-    }
-
-    .e-p2-cochange {
+    /* Trace 3: Git co-change dashed arc (violet) */
+    .e-co-v {
       stroke-dasharray: 6 5;
-      animation: ep2co 10s linear infinite;
+      animation: ecov 9s linear infinite;
     }
-    @keyframes ep2co {
-      0%, 61% { opacity: 0; stroke-dashoffset: 0; }
-      65%, 95% { opacity: 1; stroke-dashoffset: -44; }
-      98%, 100% { opacity: 0; stroke-dashoffset: -44; }
+    @keyframes ecov {
+      0%, 66% { opacity: 0.45; stroke-dashoffset: 0; }
+      70%, 96% { opacity: 1; stroke-dashoffset: -44; }
+      100% { opacity: 0.45; stroke-dashoffset: -44; }
     }
 
-    .prog-p1 {
-      animation: progP1 10s linear infinite;
-    }
-    @keyframes progP1 {
+    /* Bottom cycle progress bars */
+    .prog-t1 { animation: prog1 9s linear infinite; }
+    @keyframes prog1 {
       0% { width: 0px; opacity: 1; }
-      46% { width: 896px; opacity: 1; }
-      48%, 100% { width: 896px; opacity: 0; }
+      32% { width: 904px; opacity: 1; }
+      33%, 100% { width: 904px; opacity: 0; }
     }
-    .prog-p2 {
-      animation: progP2 10s linear infinite;
+    .prog-t2 { animation: prog2 9s linear infinite; }
+    @keyframes prog2 {
+      0%, 32.9% { width: 0px; opacity: 0; }
+      33% { width: 0px; opacity: 1; }
+      65% { width: 904px; opacity: 1; }
+      66%, 100% { width: 904px; opacity: 0; }
     }
-    @keyframes progP2 {
-      0%, 49% { width: 0px; opacity: 0; }
-      50% { width: 0px; opacity: 1; }
-      96% { width: 896px; opacity: 1; }
-      99%, 100% { width: 896px; opacity: 0; }
+    .prog-t3 { animation: prog3 9s linear infinite; }
+    @keyframes prog3 {
+      0%, 65.9% { width: 0px; opacity: 0; }
+      66% { width: 0px; opacity: 1; }
+      98% { width: 904px; opacity: 1; }
+      100% { width: 904px; opacity: 0; }
     }
   </style>
 
   <!-- Base container -->
-  <rect x="0.5" y="0.5" width="959" height="439" rx="15.5" fill="url(#bgGrad)" stroke="#1f2d3d" stroke-width="1"/>
-  <rect x="1" y="1" width="958" height="438" rx="15" fill="url(#dotGrid)"/>
+  <rect x="0.5" y="0.5" width="959" height="569" rx="15.5" fill="url(#bgGrad)" stroke="#1f2d3d" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="568" rx="15" fill="url(#dotGrid)"/>
 
   <!-- Header -->
   <g>
-    <!-- Graph icon -->
     <g stroke="#38bdf8" stroke-width="1.5" fill="none">
-      <line x1="36" y1="31" x2="48" y2="39"/>
-      <line x1="36" y1="47" x2="48" y2="39"/>
+      <line x1="32" y1="30" x2="44" y2="38"/>
+      <line x1="32" y1="46" x2="44" y2="38"/>
     </g>
-    <circle cx="36" cy="31" r="3.6" fill="#0d2130" stroke="#38bdf8" stroke-width="1.5"/>
-    <circle cx="36" cy="47" r="3.6" fill="#0d2130" stroke="#f59e0b" stroke-width="1.5"/>
-    <circle cx="48" cy="39" r="3.6" fill="#0d2130" stroke="#a78bfa" stroke-width="1.5"/>
-    <text x="62" y="38" class="sans" font-size="16" font-weight="700" fill="#f1f5f9">codegraph-mcp</text>
-    <text x="62" y="53" class="sans" font-size="11" fill="#64748b">Deterministic TS/JS Dependency Graph &amp; Blast Radius (Zero LLM Calls)</text>
+    <circle cx="32" cy="30" r="3.6" fill="#0d2130" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="32" cy="46" r="3.6" fill="#0d2130" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="44" cy="38" r="3.6" fill="#0d2130" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="58" y="38" class="sans" font-size="16" font-weight="700" fill="#f1f5f9">codegraph-mcp</text>
+    <text x="58" y="53" class="sans" font-size="11" fill="#64748b">Static TS/JS Dependency Graph, Blast Radius, Cycles &amp; Git Coupling (Zero LLM Calls)</text>
 
-    <!-- Scenario indicator pill (Phase 1) -->
-    <g class="p1-vis">
-      <rect x="616" y="24" width="312" height="30" rx="15" fill="#231a0d" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="635" cy="39" r="4" fill="#f59e0b" class="dot-pulse"/>
-      <text x="647" y="42.5" class="mono" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#fcd34d">PHASE 1/2 · BLAST RADIUS &amp; TEST GAPS</text>
+    <!-- Trace indicator pills -->
+    <g class="t1">
+      <rect x="610" y="23" width="322" height="30" rx="15" fill="#231a0d" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1"/>
+      <circle cx="629" cy="38" r="4" fill="#f59e0b" class="dot-pulse"/>
+      <text x="641" y="41.5" class="mono" font-size="9.8" font-weight="700" letter-spacing="0.04em" fill="#fcd34d">TRACE 1/3 · BLAST RADIUS &amp; TEST GAPS</text>
     </g>
-
-    <!-- Scenario indicator pill (Phase 2) -->
-    <g class="p2-vis">
-      <rect x="622" y="24" width="306" height="30" rx="15" fill="#18122b" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="641" cy="39" r="4" fill="#a78bfa" class="dot-pulse"/>
-      <text x="653" y="42.5" class="mono" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#c4b5fd">PHASE 2/2 · CYCLES &amp; GIT CO-CHANGE</text>
+    <g class="t2">
+      <rect x="624" y="23" width="308" height="30" rx="15" fill="#1f1117" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="1"/>
+      <circle cx="643" cy="38" r="4" fill="#f43f5e" class="dot-pulse"/>
+      <text x="655" y="41.5" class="mono" font-size="9.8" font-weight="700" letter-spacing="0.04em" fill="#fda4af">TRACE 2/3 · ITERATIVE DFS CYCLE</text>
     </g>
-  </g>
-
-  <!-- Live MCP Call Bar -->
-  <g>
-    <rect x="32" y="72" width="896" height="48" rx="10" fill="#070b10" stroke="#1d2b3a" stroke-width="1"/>
-
-    <!-- Phase 1 call -->
-    <g class="p1-vis">
-      <rect x="44" y="84" width="166" height="24" rx="6" fill="#0d2130" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
-      <text x="127" y="99.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#38bdf8">analyze_blast_radius</text>
-      <text x="224" y="100" class="mono" font-size="11" fill="#cbd5e1">{ repoPath: ".", diffRange: "HEAD~1..HEAD" }</text>
-    </g>
-    <g class="p1-outcome">
-      <rect x="614" y="83" width="300" height="26" rx="13" fill="#2a1f0c" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1"/>
-      <text x="764" y="99.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.03em" fill="#fcd34d">1 CHANGED · 3 IMPACTED · 1 UNTESTED</text>
-    </g>
-
-    <!-- Phase 2 call -->
-    <g class="p2-vis">
-      <rect x="44" y="84" width="176" height="24" rx="6" fill="#1b1430" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1"/>
-      <text x="132" y="99.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#c4b5fd">get_co_change_coupling</text>
-      <text x="234" y="100" class="mono" font-size="11" fill="#cbd5e1">{ repoPath: ".", filePath: "src/core.ts" }</text>
-    </g>
-    <g class="p2-outcome">
-      <rect x="604" y="83" width="310" height="26" rx="13" fill="#1d1433" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1"/>
-      <text x="759" y="99.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.03em" fill="#ddd6fe">1 DFS CYCLE · 1 FORGOTTEN CO-CHANGE</text>
+    <g class="t3">
+      <rect x="614" y="23" width="318" height="30" rx="15" fill="#18122b" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1"/>
+      <circle cx="633" cy="38" r="4" fill="#a78bfa" class="dot-pulse"/>
+      <text x="645" y="41.5" class="mono" font-size="9.8" font-weight="700" letter-spacing="0.04em" fill="#c4b5fd">TRACE 3/3 · HIDDEN GIT CO-CHANGE</text>
     </g>
   </g>
 
-  <!-- Left Column: 3 Compact Pipeline Cards -->
+  <!-- ZONE 1: Static Analyzer & Unified Dependency Graph -->
+  <rect x="28" y="72" width="904" height="330" rx="12" fill="#090e15" stroke="#1c2a3a" stroke-width="1"/>
+  <text x="44" y="92" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#64748b">ZONE 1 · STATIC ANALYZER &amp; REVERSE-DEPENDENCY BLAST GRAPH (IMPACT DIRECTION)</text>
+
+  <!-- Left Column: 3 Stacked Pipeline Cards (x=44, w=254, h=78) -->
   <g>
-    <!-- Connectors between stacked cards (no SVG filter on 0-width vertical lines) -->
-    <line x1="173" y1="218" x2="173" y2="234" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#arrowSky)"/>
-    <line x1="173" y1="302" x2="173" y2="318" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#arrowSky)"/>
-    <!-- Horizontal connector into Graph Panel (no SVG filter on 0-height line) -->
-    <line x1="314" y1="269" x2="345" y2="269" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSky)"/>
+    <line x1="171" y1="188" x2="171" y2="204" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#arrowSky)"/>
+    <line x1="171" y1="284" x2="171" y2="300" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.8" marker-end="url(#arrowSky)"/>
+    <line x1="298" y1="245" x2="328" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSky)"/>
 
-    <!-- Card 1: MCP Client / CLI -->
-    <rect x="32" y="152" width="282" height="66" rx="11" fill="url(#cardGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
-    <text x="48" y="172" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#38bdf8">MCP CLIENT / CLI</text>
-    <text x="48" y="190" class="sans" font-size="12" font-weight="600" fill="#f1f5f9">Claude Code · Cursor · Codex · CI CLI</text>
-    <text x="48" y="206" class="mono" font-size="9.5" fill="#94a3b8">Path sandbox (realpath) · read-only</text>
+    <rect x="44" y="110" width="254" height="78" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="60" y="131" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#38bdf8">MCP CLIENT / CLI</text>
+    <text x="60" y="152" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9">Claude Code · Cursor · Codex</text>
+    <text x="60" y="170" class="mono" font-size="9.2" fill="#94a3b8">realpath sandbox · read-only</text>
 
-    <!-- Card 2: Tree-sitter AST Analyzer -->
-    <rect x="32" y="236" width="282" height="66" rx="11" fill="url(#cardGrad)" stroke="#243447" stroke-width="1.2"/>
-    <text x="48" y="256" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#7dd3fc">TREE-SITTER AST ANALYZER</text>
-    <text x="48" y="274" class="sans" font-size="12" font-weight="600" fill="#f1f5f9">TS/JS imports, exports &amp; symbols</text>
-    <text x="48" y="290" class="mono" font-size="9.5" fill="#94a3b8">Confidence: extracted / inferred</text>
+    <rect x="44" y="206" width="254" height="78" rx="10" fill="url(#cardGrad)" stroke="#26374a" stroke-width="1.2"/>
+    <text x="60" y="227" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#7dd3fc">TREE-SITTER AST</text>
+    <text x="60" y="248" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9">TS/JS imports &amp; symbols</text>
+    <text x="60" y="266" class="mono" font-size="9.2" fill="#94a3b8">extracted / inferred / ambiguous</text>
 
-    <!-- Card 3: Git History & Output -->
-    <rect x="32" y="320" width="282" height="66" rx="11" fill="url(#cardGrad)" stroke="#243447" stroke-width="1.2"/>
-    <text x="48" y="340" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#c4b5fd">GIT HISTORY &amp; OUTPUT</text>
-    <text x="48" y="358" class="sans" font-size="12" font-weight="600" fill="#f1f5f9">simple-git diff + co-change mining</text>
-    <text x="48" y="374" class="mono" font-size="9.5" fill="#94a3b8">Bounded JSON · 0 LLM calls</text>
+    <rect x="44" y="302" width="254" height="78" rx="10" fill="url(#cardGrad)" stroke="#26374a" stroke-width="1.2"/>
+    <text x="60" y="323" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#c4b5fd">SIMPLE-GIT HISTORY</text>
+    <text x="60" y="344" class="sans" font-size="12.5" font-weight="700" fill="#f1f5f9">Diff range + commit mining</text>
+    <text x="60" y="362" class="mono" font-size="9.2" fill="#94a3b8">0 LLM calls · deterministic</text>
   </g>
 
-  <!-- Right Column: Interactive Dependency Graph Panel -->
+  <!-- Right Graph Sub-Panel (x=330, y=104, w=586, h=284) -->
+  <rect x="330" y="104" width="586" height="284" rx="10" fill="#070b10" stroke="#1b2938" stroke-width="1"/>
+
+  <!-- Always-visible Base Edges -->
+  <g fill="none" stroke-width="1.7">
+    <path d="M 478 214 Q 512 214 512 182 Q 512 153 546 153" stroke="#f59e0b" stroke-opacity="0.45" marker-end="url(#arrowAmber)"/>
+    <line x1="690" y1="153" x2="752" y2="153" stroke="#f59e0b" stroke-opacity="0.45" marker-end="url(#arrowAmber)"/>
+    <path d="M 478 242 Q 512 242 512 260 Q 512 270 546 270" stroke="#f59e0b" stroke-opacity="0.45" marker-end="url(#arrowAmber)"/>
+    <path d="M 548 294 Q 474 328 424 263" stroke="#f43f5e" stroke-opacity="0.5" marker-end="url(#arrowRose)"/>
+    <path d="M 402 260 L 402 346 Q 402 358 416 358 L 812 358 Q 826 358 826 346 L 826 312" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowViolet)" class="e-co-v"/>
+  </g>
+
+  <!-- Animated Trace Overlays (no SVG filter on 0-height horizontal lines) -->
+  <path d="M 478 214 Q 512 214 512 182 Q 512 153 546 153" fill="none" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowAmber)" filter="url(#glowAmber)" class="e-cs-a"/>
+  <line x1="690" y1="153" x2="752" y2="153" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowAmber)" class="e-sa-a"/>
+  <path d="M 478 242 Q 512 242 512 260 Q 512 270 546 270" fill="none" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowAmber)" filter="url(#glowAmber)" class="e-cc-a"/>
+
+  <path d="M 478 242 Q 512 242 512 260 Q 512 270 546 270" fill="none" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrowRose)" filter="url(#glowRose)" class="e-cc-r"/>
+  <path d="M 548 294 Q 474 328 424 263" fill="none" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrowRose)" filter="url(#glowRose)" class="e-back-r"/>
+
+  <!-- Node: src/core.ts (x=348, y=198, w=130, h=62) -->
   <g>
-    <rect x="348" y="144" width="580" height="250" rx="12" fill="#090e15" stroke="#1f2d3d" stroke-width="1"/>
-    <text x="366" y="162" class="mono" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#475569">STATIC DEPENDENCY GRAPH · REVERSE BFS &amp; CO-CHANGE</text>
+    <rect x="348" y="198" width="130" height="62" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="348" y="198" width="130" height="62" rx="9" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.6" filter="url(#glowAmber)" class="t1"/>
+    <rect x="348" y="198" width="130" height="62" rx="9" fill="#f43f5e" fill-opacity="0.08" stroke="#f43f5e" stroke-width="1.6" filter="url(#glowRose)" class="t2"/>
+    <rect x="348" y="198" width="130" height="62" rx="9" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-width="1.6" filter="url(#glowViolet)" class="t3"/>
+    <text x="413" y="222" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/core.ts</text>
+    <text x="413" y="242" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#fcd34d">MODIFIED · compute()</text>
+  </g>
 
-    <!-- Base edges -->
-    <g fill="none" stroke="#223244" stroke-width="1.6">
-      <path d="M 496 250 Q 528 250 528 218 Q 528 195 560 195" marker-end="url(#arrowBase)"/>
-      <line x1="698" y1="195" x2="761" y2="195" marker-end="url(#arrowBase)"/>
-      <path d="M 496 276 Q 528 276 528 292 Q 528 302 560 302" marker-end="url(#arrowBase)"/>
-    </g>
+  <!-- Node: src/service.ts (x=548, y=122, w=142, h=62) -->
+  <g>
+    <rect x="548" y="122" width="142" height="62" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="548" y="122" width="142" height="62" rx="9" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.6" filter="url(#glowAmber)" class="t1"/>
+    <text x="619" y="145" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/service.ts</text>
+    <rect x="562" y="155" width="114" height="19" rx="4" fill="#3a1c0b" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="0.9"/>
+    <text x="619" y="167.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#fcd34d">DEPTH 1 · UNTESTED</text>
+  </g>
 
-    <!-- Phase 1 animated amber blast radius edges -->
-    <path d="M 496 250 Q 528 250 528 218 Q 528 195 560 195" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)" filter="url(#glowAmber)" class="e-p1-cs"/>
-    <line x1="698" y1="195" x2="761" y2="195" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)" class="e-p1-sa"/>
-    <path d="M 496 276 Q 528 276 528 292 Q 528 302 560 302" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)" filter="url(#glowAmber)" class="e-p1-cc"/>
+  <!-- Node: src/api.ts (x=754, y=122, w=144, h=62) -->
+  <g>
+    <rect x="754" y="122" width="144" height="62" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="754" y="122" width="144" height="62" rx="9" fill="#f59e0b" fill-opacity="0.07" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="t1"/>
+    <text x="826" y="145" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/api.ts</text>
+    <rect x="772" y="155" width="108" height="19" rx="4" fill="#1e2414" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="826" y="167.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#fde68a">DEPTH 2 · TESTED</text>
+  </g>
 
-    <!-- Phase 2 animated DFS cycle edges (rose) -->
-    <path d="M 496 276 Q 528 276 528 292 Q 528 302 560 302" fill="none" stroke="#f43f5e" stroke-width="2.2" marker-end="url(#arrowRose)" filter="url(#glowRose)" class="e-p2-cc"/>
-    <path d="M 562 326 Q 486 352 434 295" fill="none" stroke="#f43f5e" stroke-width="2.2" marker-end="url(#arrowRose)" filter="url(#glowRose)" class="e-p2-back"/>
+  <!-- Node: src/cache.ts (x=548, y=248, w=142, h=62) -->
+  <g>
+    <rect x="548" y="248" width="142" height="62" rx="9" fill="url(#cardGrad)" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="548" y="248" width="142" height="62" rx="9" fill="#f43f5e" fill-opacity="0.09" stroke="#f43f5e" stroke-width="1.6" filter="url(#glowRose)" class="t2"/>
+    <text x="619" y="271" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/cache.ts</text>
+    <rect x="568" y="281" width="102" height="19" rx="4" fill="#3a131f" stroke="#f43f5e" stroke-opacity="0.8" stroke-width="0.9"/>
+    <text x="619" y="293.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#fda4af">↻ DFS CYCLE</text>
+  </g>
 
-    <!-- Phase 2 animated Git Co-change arc (violet dashed) -->
-    <path d="M 418 292 Q 418 362 508 362 L 798 362 Q 834 362 834 342" fill="none" stroke="#a78bfa" stroke-width="2.1" marker-end="url(#arrowViolet)" filter="url(#glowViolet)" class="e-p2-cochange"/>
+  <!-- Node: src/companion.ts (x=754, y=248, w=144, h=62) -->
+  <g>
+    <rect x="754" y="248" width="144" height="62" rx="9" fill="url(#cardGrad)" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.2"/>
+    <rect x="754" y="248" width="144" height="62" rx="9" fill="#a78bfa" fill-opacity="0.1" stroke="#a78bfa" stroke-width="1.6" filter="url(#glowViolet)" class="t3"/>
+    <text x="826" y="271" text-anchor="middle" class="mono" font-size="10.6" font-weight="700" fill="#f1f5f9">src/companion.ts</text>
+    <rect x="772" y="281" width="108" height="19" rx="4" fill="#251845" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="0.9"/>
+    <text x="826" y="293.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#ddd6fe">FORGOTTEN FILE</text>
+  </g>
 
-    <!-- Node: src/core.ts (x=368, y=234, w=128, h=58) -->
-    <g>
-      <rect x="368" y="234" width="128" height="58" rx="9" fill="url(#cardGrad)" stroke="#2a3b4f" stroke-width="1.2"/>
-      <rect x="368" y="234" width="128" height="58" rx="9" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.6" filter="url(#glowAmber)" class="p1-core"/>
-      <rect x="368" y="234" width="128" height="58" rx="9" fill="#f43f5e" fill-opacity="0.07" stroke="#f43f5e" stroke-width="1.6" filter="url(#glowRose)" class="p2-cycle"/>
-      <text x="432" y="256" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/core.ts</text>
-      <text x="432" y="276" text-anchor="middle" class="mono p1-vis" font-size="8.8" font-weight="700" fill="#fcd34d">MODIFIED</text>
-      <text x="432" y="276" text-anchor="middle" class="mono p2-vis" font-size="8.8" font-weight="700" fill="#fda4af">CYCLE ENTRY</text>
-    </g>
+  <!-- Always-visible git co-change pill -->
+  <rect x="530" y="349" width="176" height="18" rx="9" fill="#18122b" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="0.9"/>
+  <text x="618" y="361" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#c4b5fd">git co-change · 87% commits</text>
 
-    <!-- Node: src/service.ts (x=562, y=166, w=136, h=58) -->
-    <g class="dim-p2-top">
-      <rect x="562" y="166" width="136" height="58" rx="9" fill="url(#cardGrad)" stroke="#2a3b4f" stroke-width="1.2"/>
-      <rect x="562" y="166" width="136" height="58" rx="9" fill="#f59e0b" fill-opacity="0.07" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="p1-d1"/>
-      <text x="630" y="188" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/service.ts</text>
-      <rect x="576" y="198" width="108" height="17" rx="4" fill="#3a1c0b" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="0.9" class="p1-d1"/>
-      <text x="630" y="210" text-anchor="middle" class="mono p1-d1" font-size="8.2" font-weight="700" fill="#fcd34d">DEPTH 1 · UNTESTED</text>
-      <text x="630" y="210" text-anchor="middle" class="mono p2-vis" font-size="8.5" fill="#64748b">extracted edge</text>
-    </g>
+  <!-- Inter-zone downward arrow -->
+  <line x1="622" y1="402" x2="622" y2="419" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.8" marker-end="url(#arrowSky)"/>
 
-    <!-- Node: src/api.ts (x=764, y=166, w=140, h=58) -->
-    <g class="dim-p2-top">
-      <rect x="764" y="166" width="140" height="58" rx="9" fill="url(#cardGrad)" stroke="#2a3b4f" stroke-width="1.2"/>
-      <rect x="764" y="166" width="140" height="58" rx="9" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="p1-d2"/>
-      <text x="834" y="188" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/api.ts</text>
-      <rect x="780" y="198" width="108" height="17" rx="4" fill="#1e2414" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="0.9" class="p1-d2"/>
-      <text x="834" y="210" text-anchor="middle" class="mono p1-d2" font-size="8.2" font-weight="700" fill="#fde68a">DEPTH 2 · TESTED</text>
-      <text x="834" y="210" text-anchor="middle" class="mono p2-vis" font-size="8.5" fill="#64748b">extracted edge</text>
-    </g>
+  <!-- ZONE 2: Bounded MCP JSON Output (4 metric cards always visible) -->
+  <rect x="28" y="420" width="904" height="122" rx="12" fill="#090e15" stroke="#1c2a3a" stroke-width="1"/>
+  <text x="44" y="440" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#64748b">ZONE 2 · BOUNDED MCP JSON OUTPUT (RETURNED IN ONE CALL)</text>
 
-    <!-- Node: src/cache.ts (x=562, y=282, w=136, h=58) -->
-    <g>
-      <rect x="562" y="282" width="136" height="58" rx="9" fill="url(#cardGrad)" stroke="#2a3b4f" stroke-width="1.2"/>
-      <rect x="562" y="282" width="136" height="58" rx="9" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="p1-d1"/>
-      <rect x="562" y="282" width="136" height="58" rx="9" fill="#f43f5e" fill-opacity="0.08" stroke="#f43f5e" stroke-width="1.6" filter="url(#glowRose)" class="p2-cycle"/>
-      <text x="630" y="304" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1f5f9">src/cache.ts</text>
-      <text x="630" y="324" text-anchor="middle" class="mono p1-d1" font-size="8.4" font-weight="700" fill="#fde68a">DEPTH 1 · TESTED</text>
-      <rect x="580" y="313" width="100" height="17" rx="4" fill="#3a131f" stroke="#f43f5e" stroke-opacity="0.8" stroke-width="0.9" class="p2-cycle"/>
-      <text x="630" y="325" text-anchor="middle" class="mono p2-cycle" font-size="8.2" font-weight="700" fill="#fda4af">↻ DFS CYCLE</text>
-    </g>
+  <!-- Metric 1 (x=44, w=206) -->
+  <g>
+    <rect x="44" y="452" width="206" height="76" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.1"/>
+    <rect x="44" y="452" width="206" height="76" rx="9" fill="#f59e0b" fill-opacity="0.07" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="t1"/>
+    <text x="60" y="472" class="mono" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#fcd34d">BLAST RADIUS</text>
+    <text x="60" y="495" class="mono" font-size="13.5" font-weight="700" fill="#f1f5f9">blastRatio: 0.80</text>
+    <text x="60" y="513" class="sans" font-size="9.8" fill="#94a3b8">1 changed + 3 affected / 5 files</text>
+  </g>
 
-    <!-- Node: src/companion.ts (x=764, y=282, w=140, h=58) -->
-    <g class="dim-p1-comp">
-      <rect x="764" y="282" width="140" height="58" rx="9" fill="url(#cardGrad)" stroke="#2a3b4f" stroke-width="1.2"/>
-      <rect x="764" y="282" width="140" height="58" rx="9" fill="#a78bfa" fill-opacity="0.09" stroke="#a78bfa" stroke-width="1.6" filter="url(#glowViolet)" class="p2-comp"/>
-      <text x="834" y="304" text-anchor="middle" class="mono" font-size="10.6" font-weight="700" fill="#f1f5f9">src/companion.ts</text>
-      <text x="834" y="324" text-anchor="middle" class="mono p1-vis" font-size="8.3" fill="#64748b">no static import</text>
-      <rect x="780" y="313" width="108" height="17" rx="4" fill="#251845" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="0.9" class="p2-comp"/>
-      <text x="834" y="325" text-anchor="middle" class="mono p2-comp" font-size="8.2" font-weight="700" fill="#ddd6fe">FORGOTTEN FILE</text>
-    </g>
+  <!-- Metric 2 (x=266, w=206) -->
+  <g>
+    <rect x="266" y="452" width="206" height="76" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.1"/>
+    <rect x="266" y="452" width="206" height="76" rx="9" fill="#f59e0b" fill-opacity="0.07" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="t1"/>
+    <text x="282" y="472" class="mono" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#fcd34d">TEST GAPS</text>
+    <text x="282" y="495" class="mono" font-size="12.6" font-weight="700" fill="#f1f5f9">untestedInBlastCount: 1</text>
+    <text x="282" y="513" class="sans" font-size="9.8" fill="#94a3b8">src/service.ts (depth 1)</text>
+  </g>
 
-    <!-- Edge labels (Phase 2) -->
-    <g class="p2-comp">
-      <rect x="572" y="352" width="176" height="17" rx="4" fill="#18122b" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="0.8"/>
-      <text x="660" y="363.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#c4b5fd">git co-change · 87% commits</text>
-    </g>
+  <!-- Metric 3 (x=488, w=206) -->
+  <g>
+    <rect x="488" y="452" width="206" height="76" rx="9" fill="url(#cardGrad)" stroke="#f43f5e" stroke-opacity="0.5" stroke-width="1.1"/>
+    <rect x="488" y="452" width="206" height="76" rx="9" fill="#f43f5e" fill-opacity="0.07" stroke="#f43f5e" stroke-width="1.5" filter="url(#glowRose)" class="t2"/>
+    <text x="504" y="472" class="mono" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#fda4af">CIRCULAR IMPORTS</text>
+    <text x="504" y="495" class="mono" font-size="13.5" font-weight="700" fill="#f1f5f9">cycleCount: 1</text>
+    <text x="504" y="513" class="sans" font-size="9.8" fill="#94a3b8">core.ts &lt;-&gt; cache.ts</text>
+  </g>
 
-    <!-- Bottom Graph Caption -->
-    <text x="638" y="384" text-anchor="middle" class="mono p1-vis" font-size="9.5" font-weight="600" fill="#fcd34d">Blast ratio: 0.60 · 1 untested impacted file flagged</text>
-    <text x="638" y="384" text-anchor="middle" class="mono p2-vis" font-size="9.5" font-weight="600" fill="#c4b5fd">Iterative DFS cycle + 87% git co-change caught outside diff</text>
+  <!-- Metric 4 (x=710, w=206) -->
+  <g>
+    <rect x="710" y="452" width="206" height="76" rx="9" fill="url(#cardGrad)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.1"/>
+    <rect x="710" y="452" width="206" height="76" rx="9" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-width="1.5" filter="url(#glowViolet)" class="t3"/>
+    <text x="726" y="472" class="mono" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#c4b5fd">HIDDEN COUPLING</text>
+    <text x="726" y="495" class="mono" font-size="12.6" font-weight="700" fill="#f1f5f9">coChangeOutsideDiff: 1</text>
+    <text x="726" y="513" class="sans" font-size="9.8" fill="#94a3b8">src/companion.ts (87%)</text>
   </g>
 
   <!-- Bottom cycle progress bar -->
-  <rect x="32" y="426" width="896" height="2.5" rx="1.25" fill="#172230"/>
-  <rect x="32" y="426" width="0" height="2.5" rx="1.25" fill="#f59e0b" class="prog-p1"/>
-  <rect x="32" y="426" width="0" height="2.5" rx="1.25" fill="#a78bfa" class="prog-p2"/>
+  <rect x="28" y="554" width="904" height="2.5" rx="1.25" fill="#172230"/>
+  <rect x="28" y="554" width="0" height="2.5" rx="1.25" fill="#f59e0b" class="prog-t1"/>
+  <rect x="28" y="554" width="0" height="2.5" rx="1.25" fill="#f43f5e" class="prog-t2"/>
+  <rect x="28" y="554" width="0" height="2.5" rx="1.25" fill="#a78bfa" class="prog-t3"/>
 </svg>
