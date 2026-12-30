@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mchrzuszcz/codegraph-mcp",
+  "title": "CodeGraph MCP",
+  "description": "Read-only MCP server for deterministic TS/JS dependency graphs, blast radius, and git co-change.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/mchrzuszcz/codegraph-mcp",
+  "repository": {
+    "url": "https://github.com/mchrzuszcz/codegraph-mcp",
+    "source": "github",
+    "id": "1513894232"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "codegraph-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the read-only CodeGraph MCP server over stdio."
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "CODEGRAPH_ALLOWED_ROOT",
+          "description": "Optional root directory to sandbox repository path access.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
