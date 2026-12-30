@@ -1,7 +1,7 @@
 # codegraph-mcp
 
 [![CI](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/codegraph-mcp)](https://www.npmjs.com/package/codegraph-mcp)
+[![npm](https://img.shields.io/npm/v/%40machrzuszcz%2Fcodegraph-mcp)](https://www.npmjs.com/package/@machrzuszcz/codegraph-mcp)
 
 Read-only MCP server giving AI coding agents deterministic TypeScript and JavaScript dependency graphs, blast radius, and git coupling.
 
@@ -99,7 +99,7 @@ Requires Node.js `>= 20`. Uses `web-tree-sitter` with bundled WASM grammars, so 
       "command": "npx",
       "args": [
         "-y",
-        "codegraph-mcp",
+        "@machrzuszcz/codegraph-mcp",
         "mcp",
         "--root",
         "/absolute/path/to/your/repos"
@@ -114,20 +114,20 @@ Requires Node.js `>= 20`. Uses `web-tree-sitter` with bundled WASM grammars, so 
 ```toml
 [mcp_servers.codegraph]
 command = "npx"
-args = ["-y", "codegraph-mcp", "mcp", "--root", "/absolute/path/to/your/repos"]
+args = ["-y", "@machrzuszcz/codegraph-mcp", "mcp", "--root", "/absolute/path/to/your/repos"]
 ```
 
 ## CLI Usage
 
 ```bash
 # Analyze a repository and print formatted JSON
-npx -y codegraph-mcp analyze /path/to/repo --pretty
+npx -y @machrzuszcz/codegraph-mcp analyze /path/to/repo --pretty
 
 # Analyze a specific diff range without co-change mining
-npx -y codegraph-mcp analyze /path/to/repo --diff main..HEAD --no-cochange
+npx -y @machrzuszcz/codegraph-mcp analyze /path/to/repo --diff main..HEAD --no-cochange
 
 # Start the stdio MCP server
-npx -y codegraph-mcp mcp --root /path/to/your/repos
+npx -y @machrzuszcz/codegraph-mcp mcp --root /path/to/your/repos
 ```
 
 ### From Source

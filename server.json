@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "codegraph-mcp",
+      "identifier": "@machrzuszcz/codegraph-mcp",
       "version": "0.1.0",
       "runtimeHint": "npx",
       "transport": {

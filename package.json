@@ -1,5 +1,5 @@
 {
-  "name": "codegraph-mcp",
+  "name": "@machrzuszcz/codegraph-mcp",
   "version": "0.1.0",
   "mcpName": "io.github.mchrzuszcz/codegraph-mcp",
   "type": "module",
@@ -12,6 +12,9 @@
   "homepage": "https://github.com/mchrzuszcz/codegraph-mcp#readme",
   "bugs": {
     "url": "https://github.com/mchrzuszcz/codegraph-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist",
