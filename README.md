@@ -1,5 +1,7 @@
 # codegraph-mcp
 
+[![CI](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml)
+
 Read-only MCP server giving AI coding agents deterministic TypeScript and JavaScript dependency graphs, blast radius, and git coupling.
 
 ![codegraph-mcp deterministic dependency graph and blast radius workflow](docs/workflow.svg)
