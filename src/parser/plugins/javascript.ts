@@ -1,5 +1,6 @@
-import type Parser from "tree-sitter";
-import JavaScript from "tree-sitter-javascript";
+import { fileURLToPath } from "node:url";
+import { Language, type Node } from "web-tree-sitter";
+import "../wasm-init.js";
 import type { LanguagePlugin } from "../plugin.js";
 import type { ExtractedImport } from "../../graph/types.js";
 import {
@@ -10,15 +11,21 @@ import {
   extractRationales,
 } from "./shared-extractors.js";
 
+const jsLanguage = await Language.load(
+  fileURLToPath(
+    new URL("../../../grammars/tree-sitter-javascript.wasm", import.meta.url),
+  ),
+);
+
 const javascriptPlugin: LanguagePlugin = {
   name: "javascript",
   extensions: [".js", ".jsx"],
 
-  getLanguage(_ext: string): Parser.Language {
-    return JavaScript as unknown as Parser.Language;
+  getLanguage(_ext: string): Language {
+    return jsLanguage;
   },
 
-  extractImports(rootNode: Parser.SyntaxNode): ExtractedImport[] {
+  extractImports(rootNode: Node): ExtractedImport[] {
     return [...extractImports(rootNode), ...extractRequires(rootNode)];
   },
 

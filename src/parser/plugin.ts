@@ -1,16 +1,16 @@
-import type Parser from "tree-sitter";
+import type { Language, Node } from "web-tree-sitter";
 import type { ExtractedImport, Rationale } from "../graph/types.js";
 
 export interface LanguagePlugin {
   name: string;
   extensions: string[];
-  getLanguage(ext: string): Parser.Language;
-  extractImports(rootNode: Parser.SyntaxNode): ExtractedImport[];
+  getLanguage(ext: string): Language;
+  extractImports(rootNode: Node): ExtractedImport[];
   extractFunctions(
-    rootNode: Parser.SyntaxNode,
+    rootNode: Node,
   ): Array<{ name: string; line: number; endLine: number }>;
   extractClasses(
-    rootNode: Parser.SyntaxNode,
+    rootNode: Node,
   ): Array<{ name: string; line: number; endLine: number }>;
-  extractRationales?(rootNode: Parser.SyntaxNode): Rationale[];
+  extractRationales?(rootNode: Node): Rationale[];
 }

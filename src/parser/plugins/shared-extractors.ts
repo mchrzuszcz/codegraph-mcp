@@ -1,4 +1,4 @@
-import type Parser from "tree-sitter";
+import type { Node } from "web-tree-sitter";
 import type { ExtractedImport, Rationale } from "../../graph/types.js";
 
 /**
@@ -11,7 +11,7 @@ import type { ExtractedImport, Rationale } from "../../graph/types.js";
  *
  * Shared across TS/JS since tree-sitter uses the same node types.
  */
-export function extractImports(rootNode: Parser.SyntaxNode): ExtractedImport[] {
+export function extractImports(rootNode: Node): ExtractedImport[] {
   const results: ExtractedImport[] = [];
 
   const importNodes = rootNode.descendantsOfType("import_statement");
@@ -74,7 +74,7 @@ export function extractImports(rootNode: Parser.SyntaxNode): ExtractedImport[] {
  * Extract CommonJS require() calls with confidence tagging.
  */
 export function extractRequires(
-  rootNode: Parser.SyntaxNode,
+  rootNode: Node,
 ): ExtractedImport[] {
   const results: ExtractedImport[] = [];
   const calls = rootNode.descendantsOfType("call_expression");
@@ -110,7 +110,7 @@ export function extractRequires(
  * Extract function declarations and arrow functions assigned to const/let/var.
  */
 export function extractFunctions(
-  rootNode: Parser.SyntaxNode,
+  rootNode: Node,
 ): Array<{ name: string; line: number; endLine: number }> {
   const results: Array<{ name: string; line: number; endLine: number }> = [];
 
@@ -152,7 +152,7 @@ export function extractFunctions(
  * Extract class declarations from AST.
  */
 export function extractClasses(
-  rootNode: Parser.SyntaxNode,
+  rootNode: Node,
 ): Array<{ name: string; line: number; endLine: number }> {
   return rootNode.descendantsOfType("class_declaration").map((node) => {
     const name = node.childForFieldName("name");
@@ -175,7 +175,7 @@ const MAX_RATIONALE_CHARS = 500;
  * and are skipped; overload signatures may split a JSDoc across multiple
  * targets (first one wins).
  */
-export function extractRationales(rootNode: Parser.SyntaxNode): Rationale[] {
+export function extractRationales(rootNode: Node): Rationale[] {
   const results: Rationale[] = [];
   const comments = rootNode.descendantsOfType("comment");
 
@@ -228,8 +228,8 @@ function cleanCommentText(raw: string): string {
   return raw.replace(/^\/\/\s*/, "").trim();
 }
 
-function findTargetSymbol(commentNode: Parser.SyntaxNode): string | undefined {
-  let sibling: Parser.SyntaxNode | null = commentNode.nextNamedSibling;
+function findTargetSymbol(commentNode: Node): string | undefined {
+  let sibling: Node | null = commentNode.nextNamedSibling;
   while (sibling) {
     const name = declarationName(sibling);
     if (name) return name;
@@ -242,7 +242,7 @@ function findTargetSymbol(commentNode: Parser.SyntaxNode): string | undefined {
   return undefined;
 }
 
-function declarationName(node: Parser.SyntaxNode): string | undefined {
+function declarationName(node: Node): string | undefined {
   if (node.type === "export_statement") {
     const declaration = node.namedChildren.find(
       (c) => c.type !== "comment" && c.type !== "export",

@@ -35,18 +35,25 @@ export function extractFileData(
   const language = plugin.getLanguage(ext);
   const parser = getParser(language);
   const tree = parser.parse(code);
-  const rootNode = tree.rootNode;
+  if (!tree) {
+    throw new Error(`Tree-sitter failed to parse ${filePath}.`);
+  }
 
-  const imports = plugin.extractImports(rootNode);
-  const functions = plugin.extractFunctions(rootNode);
-  const classes = plugin.extractClasses(rootNode);
-  const rationales = plugin.extractRationales?.(rootNode) ?? [];
+  try {
+    const rootNode = tree.rootNode;
+    const imports = plugin.extractImports(rootNode);
+    const functions = plugin.extractFunctions(rootNode);
+    const classes = plugin.extractClasses(rootNode);
+    const rationales = plugin.extractRationales?.(rootNode) ?? [];
 
-  return {
-    filePath: path.relative(repoRoot, filePath),
-    imports,
-    functions,
-    classes,
-    rationales,
-  };
+    return {
+      filePath: path.relative(repoRoot, filePath),
+      imports,
+      functions,
+      classes,
+      rationales,
+    };
+  } finally {
+    tree.delete();
+  }
 }
