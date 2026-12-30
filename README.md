@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/codegraph-mcp/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40machrzuszcz%2Fcodegraph-mcp)](https://www.npmjs.com/package/@machrzuszcz/codegraph-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/mchrzuszcz/codegraph-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mchrzuszcz/codegraph-mcp)
 
 Read-only MCP server giving AI coding agents deterministic TypeScript and JavaScript dependency graphs, blast radius, and git coupling.
 
@@ -157,6 +158,10 @@ Tests cover AST extraction, rationale comments, module resolution, graph constru
 
 - [safe-postgres-mcp](https://github.com/mchrzuszcz/safe-postgres-mcp): Read-only PostgreSQL/Supabase MCP server with AST SQL guard, `FORCE RLS`, row caps, atomic quota RPC, and secret redaction.
 - [agent-guardrails-harness](https://github.com/mchrzuszcz/agent-guardrails-harness): Deterministic tool-execution firewall, kill switch, and baseline regression eval harness for AI agents (Python 3.12+).
+
+## Glama MCP Server Listing
+
+Browse tool definitions, check quality and maintenance scores, or test the server online via [Glama](https://glama.ai/mcp/servers/mchrzuszcz/codegraph-mcp).
 
 ## License
 
